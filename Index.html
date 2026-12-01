@@ -1,0 +1,1121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHAROS | Premium Fashion</title>
+
+<style>
+:root {
+    --black: #171717;
+    --gold: #b69a63;
+    --cream: #f7f5ef;
+    --white: #fff;
+    --grey: #777;
+    --border: #e5e1d8;
+}
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+html { scroll-behavior: smooth; }
+body {
+    font-family: Arial, sans-serif;
+    background: var(--cream);
+    color: var(--black);
+}
+button, input, select { font: inherit; }
+button, a { cursor: pointer; }
+a { text-decoration: none; color: inherit; }
+
+header {
+    background: var(--white);
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid var(--border);
+}
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 4px;
+}
+nav {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+    font-size: 13px;
+}
+nav a:hover { color: var(--gold); }
+
+.hero {
+    background: #e8dfcf;
+    text-align: center;
+    padding: 95px 20px;
+}
+.hero h1 {
+    font-size: clamp(35px, 7vw, 65px);
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+.hero p {
+    color: #555;
+    margin-bottom: 25px;
+}
+.main-btn {
+    background: var(--black);
+    color: white;
+    padding: 14px 25px;
+    border: none;
+    letter-spacing: 1px;
+}
+.main-btn:hover { background: var(--gold); }
+
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: 55px auto;
+}
+.section-title {
+    font-size: 25px;
+    margin-bottom: 22px;
+    letter-spacing: 2px;
+}
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+input, select {
+    padding: 12px;
+    border: 1px solid var(--border);
+    background: white;
+    border-radius: 3px;
+}
+#search {
+    flex: 1;
+    min-width: 180px;
+}
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+.filters button, .size-guide-btn {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 11px 15px;
+}
+.filters button.active,
+.filters button:hover {
+    background: var(--black);
+    color: white;
+}
+.extra-controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 15px 0 25px;
+}
+.size-guide-btn {
+    background: var(--gold);
+    color: white;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
+.product-card {
+    background: white;
+    border: 1px solid var(--border);
+    position: relative;
+}
+.product-image {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    background: #eee;
+}
+.product-info { padding: 15px; }
+.product-info h3 {
+    font-size: 16px;
+    margin-bottom: 9px;
+}
+.product-price {
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+.product-info select {
+    width: 100%;
+    margin-bottom: 9px;
+}
+.product-actions {
+    display: flex;
+    gap: 7px;
+}
+.product-actions button {
+    padding: 11px 5px;
+    border: none;
+    background: var(--black);
+    color: white;
+    flex: 1;
+}
+.product-actions .wish-btn { background: #8d3333; }
+.new-label {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: var(--gold);
+    color: white;
+    padding: 6px 9px;
+    font-size: 10px;
+}
+.heart {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    border: none;
+    background: white;
+    border-radius: 50%;
+    padding: 9px;
+    font-size: 18px;
+}
+.empty {
+    color: var(--grey);
+    padding: 18px 0;
+}
+.panel {
+    background: white;
+    padding: 25px;
+    margin-top: 35px;
+    border: 1px solid var(--border);
+}
+.panel h2 {
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--border);
+    padding: 16px 0;
+}
+.cart-item input { width: 85px; }
+.cart-item button {
+    padding: 9px 12px;
+    border: none;
+    background: #9b3535;
+    color: white;
+}
+.item-subtotal {
+    color: var(--grey);
+    font-size: 13px;
+    margin-top: 5px;
+}
+.cart-total {
+    font-size: 22px;
+    font-weight: bold;
+    margin: 22px 0;
+}
+.order-reminder {
+    background: #f8f3e8;
+    padding: 15px;
+    line-height: 1.7;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+.continue-shopping {
+    display: inline-block;
+    padding: 13px;
+    border: 1px solid var(--black);
+    margin: 5px 5px 5px 0;
+    font-size: 12px;
+}
+.checkout-btn {
+    display: block;
+    width: 100%;
+    margin: 12px 0;
+}
+.remove-all {
+    width: 100%;
+    padding: 13px;
+    background: #963636;
+    color: white;
+    border: none;
+}
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #0009;
+    z-index: 30;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+.modal-content {
+    background: white;
+    padding: 28px;
+    max-width: 430px;
+    width: 100%;
+    position: relative;
+    line-height: 1.8;
+}
+.close-modal {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    border: none;
+    background: none;
+    font-size: 25px;
+}
+#toast {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #176b3b;
+    color: white;
+    padding: 14px 22px;
+    display: none;
+    z-index: 50;
+}
+#back-top {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    background: var(--black);
+    color: white;
+    border: none;
+    padding: 13px;
+    display: none;
+    z-index: 15;
+}
+footer {
+    background: var(--black);
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+    line-height: 2;
+    margin-top: 60px;
+}
+
+@media(max-width:600px) {
+    header { flex-direction: column; }
+    nav {
+        justify-content: center;
+        gap: 14px;
+    }
+    .hero { padding: 65px 15px; }
+    .container {
+        width: 92%;
+        margin: 40px auto;
+    }
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+        gap: 12px;
+    }
+    .product-image { height: 165px; }
+    .product-info { padding: 10px; }
+    .product-info h3 { font-size: 14px; }
+    .product-actions { flex-direction: column; }
+    .filters button { padding: 9px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="#" class="logo">CHAROS</a>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#collection">Collection</a>
+        <a href="#wishlist">Wishlist</a>
+        <a href="#cart">Cart <span id="header-cart-count">0</span></a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>STYLE THAT SPEAKS</h1>
+    <p>Discover your next favourite look with CHAROS.</p>
+    <a href="#collection" class="main-btn">SHOP COLLECTION</a>
+</section>
+
+<main class="container">
+
+<section id="collection">
+    <h2 class="section-title">OUR COLLECTION</h2>
+
+    <div class="controls">
+        <input type="search" id="search"
+            placeholder="Search products..."
+            aria-label="Search products">
+
+        <div class="filters">
+            <button class="active" data-category="all">All</button>
+            <button data-category="men">Men</button>
+            <button data-category="women">Women</button>
+            <button data-category="footwear">Footwear</button>
+        </div>
+    </div>
+
+    <div class="extra-controls">
+        <select id="sort-products" aria-label="Sort products">
+            <option value="default">Sort: Featured</option>
+            <option value="low-high">Price: Low to High</option>
+            <option value="high-low">Price: High to Low</option>
+            <option value="az">Name: A to Z</option>
+        </select>
+
+        <button class="size-guide-btn" id="open-size-guide">
+            SIZE GUIDE
+        </button>
+    </div>
+
+    <div class="product-grid" id="product-grid"></div>
+
+    <p id="no-results" class="empty"
+       style="display:none;text-align:center;">
+        No products found.
+    </p>
+</section>
+
+<section class="panel" id="recently-viewed">
+    <h2 class="section-title">RECENTLY VIEWED</h2>
+    <div class="product-grid" id="recent-grid"></div>
+</section>
+
+<section class="panel" id="wishlist">
+    <h2 class="section-title">
+        YOUR WISHLIST <span id="wishlist-count">0</span>
+    </h2>
+
+    <div id="wishlist-items">
+        <p class="empty">You haven't saved any favourites yet.</p>
+    </div>
+</section>
+
+<section class="panel" id="cart">
+    <h2 class="section-title">
+        YOUR SHOPPING BAG (<span id="cart-count">0</span>)
+    </h2>
+
+    <div id="cart-items"></div>
+
+    <div class="cart-total" id="cart-total">Total: ₦0</div>
+
+    <div class="order-reminder">
+        <strong>Before you place your order:</strong><br>
+        Please check your selected sizes, colours, quantities and total.
+        Make sure your contact and delivery details are correct before
+        confirming your order.
+    </div>
+
+    <a href="#collection" class="continue-shopping">
+        CONTINUE SHOPPING
+    </a>
+
+    <button class="main-btn checkout-btn" id="checkout-btn">
+        PROCEED TO CHECKOUT
+    </button>
+
+    <button class="remove-all" id="remove-all">
+        REMOVE ALL
+    </button>
+</section>
+
+</main>
+
+<div class="modal" id="size-modal">
+    <div class="modal-content">
+        <button class="close-modal" data-close="size-modal">✕</button>
+
+        <h2>CHAROS SIZE GUIDE</h2>
+
+        <p>Use this as a general guide. Actual fit may vary by product.</p>
+
+        <h3>Clothing sizes</h3>
+        <p><strong>S:</strong> Small</p>
+        <p><strong>M:</strong> Medium</p>
+        <p><strong>L:</strong> Large</p>
+        <p><strong>XL:</strong> Extra Large</p>
+        <p><strong>Free Size:</strong> One flexible/general fit</p>
+
+        <p>
+            For the best fit, check the garment measurements with CHAROS
+            before ordering.
+        </p>
+    </div>
+</div>
+
+<div id="toast">✓ Product added successfully!</div>
+
+<button id="back-top" aria-label="Back to top">↑</button>
+
+<footer>
+    <h2>CHAROS</h2>
+    <p>Premium Fashion. Everyday Confidence.</p>
+    <p>© 2026 CHAROS. All rights reserved.</p>
+</footer>
+
+<script>
+
+// ==================================
+// 1. PRODUCT DATABASE
+// ==================================
+
+
+const products = [
+    {
+        id: 1,
+        name: "Men's Collection",
+        category: "men",
+        price: 8000,
+        image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=85"
+    },
+    {
+        id: 2,
+        name: "Women's Collection",
+        category: "women",
+        price: 8500,
+        image: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=85"
+    },
+    {
+        id: 3,
+        name: "Footwear Collection",
+        category: "footwear",
+        price: 12000,
+        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=85"
+    },
+    {
+        id: 4,
+        name: "Men's Jeans",
+        category: "men",
+        price: 12000,
+        image: "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=700&q=85"
+    },
+    {
+        id: 5,
+        name: "Men's Hoodie",
+        category: "men",
+        price: 15000,
+        image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=85"
+    },
+    {
+        id: 6,
+        name: "Women's Dress",
+        category: "women",
+        price: 14000,
+        image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=85"
+    },
+    {
+        id: 7,
+        name: "Women's Top",
+        category: "women",
+        price: 9000,
+        image: "https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=700&q=85"
+    },
+    {
+        id: 8,
+        name: "Men's Polo Shirt",
+        category: "men",
+        price: 10000,
+        image: "https://images.unsplash.com/photo-1625910513413-5fc4b6d7e9a4?auto=format&fit=crop&w=700&q=85"
+    },
+    {
+        id: 9,
+        name: "Men's Cargo Trousers",
+        category: "men",
+        price: 14000,
+        image: "https://images.unsplash.com/photo-1517445312882-bc9910d016b7?auto=format&fit=crop&w=700&q=85"
+    },
+    {
+        id: 10,
+        name: "Men's Shorts",
+        category: "men",
+        price: 8500,
+        image: "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?auto=format&fit=crop&w=700&q=85"
+    },
+    {
+        id: 11,
+        name: "Men's Jacket",
+        category: "men",
+        price: 18000,
+        image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=700&q=85"
+    },
+    {
+        id: 12,
+        name: "Women's Skirt",
+        category: "women",
+        price: 11000,
+        image: "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=700&q=85"
+    },
+    {
+        id: 13,
+        name: "Women's Jeans",
+        category: "women",
+        price: 13500,
+        image: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=700&q=85"
+    },
+    {
+        id: 14,
+        name: "Women's Blouse",
+        category: "women",
+        price: 10500,
+        image: "https://images.unsplash.com/photo-1564257577-0a3d4a1d8c9c?auto=format&fit=crop&w=700&q=85"
+    },
+    {
+        id: 15,
+        name: "Women's Jacket",
+        category: "women",
+        price: 17000,
+        image: "https://images.unsplash.com/photo-1548624149-f2b4f3b8b3a1?auto=format&fit=crop&w=700&q=85"
+    },
+    {
+        id: 16,
+        name: "Classic Sneakers",
+        category: "footwear",
+        price: 18000,
+        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=85"
+    },
+    {
+        id: 17,
+        name: "Casual Shoes",
+        category: "footwear",
+        price: 20000,
+        image: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=700&q=85"
+    }
+];
+
+
+const money = amount =>
+    "₦" + Number(amount).toLocaleString("en-NG");
+
+// ==================================
+// 2. STORAGE
+// ==================================
+
+function loadStorage(key, fallback) {
+    try {
+        const value = JSON.parse(localStorage.getItem(key));
+        return Array.isArray(value) ? value : fallback;
+    } catch (error) {
+        return fallback;
+    }
+}
+
+let cart = loadStorage("charosCart", []);
+let wishlist = loadStorage("charosWishlist", [])
+    .filter(Number.isInteger);
+let recentlyViewed = loadStorage("charosRecentlyViewed", []);
+let currentCategory = "all";
+
+cart = cart.filter(item =>
+    item &&
+    typeof item.name === "string" &&
+    Number.isFinite(Number(item.price))
+).map(item => ({
+    ...item,
+    quantity: Math.max(
+        1,
+        Math.min(999, Math.floor(Number(item.quantity) || 1))
+    )
+}));
+
+function saveCart() {
+    localStorage.setItem("charosCart", JSON.stringify(cart));
+    renderCart();
+}
+
+// ==================================
+// 3. NOTIFICATION
+// ==================================
+
+function showToast(message) {
+    const toast = document.getElementById("toast");
+
+    toast.textContent = message;
+    toast.style.display = "block";
+
+    clearTimeout(window.charosToastTimer);
+
+    window.charosToastTimer = setTimeout(() => {
+        toast.style.display = "none";
+    }, 2200);
+}
+
+// ==================================
+// 4. PRODUCT SIZES
+// ==================================
+
+function getSizes(product) {
+    if (product.category === "footwear") {
+        return ["39","40","41","42","43","44","45"];
+    }
+
+    return ["S","M","L","XL","XXL","Free Size"];
+}
+
+// ==================================
+// 5. PRODUCT CARD
+// ==================================
+
+function productCard(product) {
+    const sizes = getSizes(product);
+
+    return `
+        <article class="product-card">
+
+            <span class="new-label">NEW ARRIVAL</span>
+
+            <button class="heart"
+                onclick="toggleWishlist(${product.id})"
+                aria-label="Add to wishlist">
+                ${wishlist.includes(product.id) ? "♥" : "♡"}
+            </button>
+
+            <img class="product-image"
+                src="${product.image}"
+                alt="${product.name}"
+                onerror="this.src='https://placehold.co/500x500?text=CHAROS'">
+
+            <div class="product-info">
+
+                <h3>${product.name}</h3>
+
+                <p class="product-price">
+                    ${money(product.price)}
+                </p>
+
+                <select id="size-${product.id}">
+                    ${sizes.map(size =>
+                        `<option value="${size}">${size}</option>`
+                    ).join("")}
+                </select>
+
+                <select id="color-${product.id}">
+                    <option>Black</option>
+                    <option>White</option>
+                    <option>Blue</option>
+                    <option>Brown</option>
+                    <option>Grey</option>
+                </select>
+
+                <div class="product-actions">
+                    <button onclick="addToCart(${product.id})">
+                        ADD TO BAG
+                    </button>
+
+                    <button class="wish-btn"
+                        onclick="toggleWishlist(${product.id})">
+                        ♥
+                    </button>
+                </div>
+
+            </div>
+        </article>
+    `;
+}
+
+// ==================================
+// 6. DISPLAY PRODUCTS
+// ==================================
+
+function renderProducts() {
+    const grid = document.getElementById("product-grid");
+
+    const search = document.getElementById("search")
+        .value.trim().toLowerCase();
+
+    const sort = document.getElementById("sort-products").value;
+
+    let filtered = products.filter(product => {
+        const categoryMatch =
+            currentCategory === "all" ||
+            product.category === currentCategory;
+
+        const searchMatch =
+            product.name.toLowerCase().includes(search);
+
+        return categoryMatch && searchMatch;
+    });
+
+    if (sort === "low-high") {
+        filtered.sort((a,b) => a.price-b.price);
+    }
+
+    if (sort === "high-low") {
+        filtered.sort((a,b) => b.price-a.price);
+    }
+
+    if (sort === "az") {
+        filtered.sort((a,b) => a.name.localeCompare(b.name));
+    }
+
+    grid.innerHTML = filtered.map(productCard).join("");
+
+    document.getElementById("no-results").style.display =
+        filtered.length ? "none" : "block";
+}
+
+// ==================================
+// 7. ADD TO CART
+// ==================================
+
+function addToCart(id) {
+    const product = products.find(item => item.id === id);
+
+    if (!product) return;
+
+    const size = document.getElementById("size-" + id).value;
+    const color = document.getElementById("color-" + id).value;
+
+    const existing = cart.find(item =>
+        item.id === id &&
+        item.size === size &&
+        item.color === color
+    );
+
+    if (existing) {
+        if (existing.quantity >= 999) {
+            showToast("Maximum quantity is 999.");
+            return;
+        }
+
+        existing.quantity = Math.min(999, existing.quantity + 1);
+
+    } else {
+        cart.push({
+            id: id,
+            name: product.name,
+            price: product.price,
+            size: size,
+            color: color,
+            quantity: 1
+        });
+    }
+
+    saveCart();
+    addRecentlyViewed(id);
+
+    showToast("✓ Product added successfully!");
+
+    renderProducts();
+}
+
+// ==================================
+// 8. UPDATE QUANTITY
+// ==================================
+
+function updateQuantity(index, value) {
+    let quantity = Math.floor(Number(value));
+
+    if (!Number.isFinite(quantity)) {
+        quantity = 1;
+    }
+
+    quantity = Math.max(1, Math.min(999, quantity));
+
+    if (cart[index]) {
+        cart[index].quantity = quantity;
+        saveCart();
+    }
+}
+
+// ==================================
+// 9. REMOVE CART ITEMS
+// ==================================
+
+function removeItem(index) {
+    cart.splice(index, 1);
+    saveCart();
+}
+
+function removeAll() {
+    if (cart.length === 0) {
+        showToast("Your shopping bag is already empty.");
+        return;
+    }
+
+    if (confirm("Are you sure you want to remove all items?")) {
+        cart = [];
+        saveCart();
+        showToast("Shopping bag cleared.");
+    }
+}
+
+// ==================================
+// 10. DISPLAY CART
+// ==================================
+
+function renderCart() {
+    const container = document.getElementById("cart-items");
+    const totalDisplay = document.getElementById("cart-total");
+
+    let total = 0;
+    let count = 0;
+
+    if (cart.length === 0) {
+        container.innerHTML =
+            '<p class="empty">Your shopping bag is empty.</p>';
+    } else {
+
+        container.innerHTML = cart.map((item,index) => {
+
+            const subtotal = item.price * item.quantity;
+
+            total += subtotal;
+            count += item.quantity;
+
+            return `
+                <div class="cart-item">
+
+                    <div>
+                        <strong>${item.name}</strong>
+
+                        <p>Size: ${item.size} | Colour: ${item.color}</p>
+
+                        <p>${money(item.price)} each</p>
+
+                        <p class="item-subtotal">
+                            Subtotal: ${money(subtotal)}
+                        </p>
+                    </div>
+
+                    <div>
+                        <input
+                            type="number"
+                            min="1"
+                            max="999"
+                            value="${item.quantity}"
+                            
+                            aria-label="Quantity for ${item.name}"
+                            onchange="updateQuantity(${index},this.value)">
+                        
+                        <button onclick="removeItem(${index})">
+                            REMOVE
+                        </button>
+                    </div>
+                </div>
+            `;
+        }).join("");
+    }
+
+    document.getElementById("cart-count").textContent = count;
+    document.getElementById("header-cart-count").textContent = count;
+    totalDisplay.textContent = "Total: " + money(total);
+
+    localStorage.setItem("charosCart", JSON.stringify(cart));
+}
+
+// ==================================
+// 11. WISHLIST
+// ==================================
+
+function toggleWishlist(id) {
+    if (wishlist.includes(id)) {
+        wishlist = wishlist.filter(item => item !== id);
+        showToast("Removed from wishlist.");
+    } else {
+        wishlist.push(id);
+        showToast("Added to wishlist!");
+    }
+
+    localStorage.setItem("charosWishlist", JSON.stringify(wishlist));
+    renderWishlist();
+    renderProducts();
+}
+
+function renderWishlist() {
+    const container = document.getElementById("wishlist-items");
+
+    document.getElementById("wishlist-count").textContent = wishlist.length;
+
+    const saved = wishlist
+        .map(id => products.find(product => product.id === id))
+        .filter(Boolean);
+
+    if (saved.length === 0) {
+        container.innerHTML =
+            '<p class="empty">You haven\'t saved any favourites yet.</p>';
+        return;
+    }
+
+    container.innerHTML = saved.map(product => productCard(product)).join("");
+}
+
+// ==================================
+// 12. RECENTLY VIEWED
+// ==================================
+
+function addRecentlyViewed(id) {
+    recentlyViewed = [
+        id,
+        ...recentlyViewed.filter(item => item !== id)
+    ].slice(0, 4);
+
+    localStorage.setItem(
+        "charosRecentlyViewed",
+        JSON.stringify(recentlyViewed)
+    );
+
+    renderRecentlyViewed();
+}
+
+function renderRecentlyViewed() {
+    const container = document.getElementById("recent-grid");
+
+    const viewed = recentlyViewed
+        .map(id => products.find(product => product.id === id))
+        .filter(Boolean);
+
+    if (viewed.length === 0) {
+        container.innerHTML =
+            '<p class="empty">Products you view will appear here.</p>';
+        return;
+    }
+
+    container.innerHTML = viewed.map(product => productCard(product)).join("");
+}
+
+// ==================================
+// 13. CATEGORY FILTERS
+// ==================================
+
+document.querySelectorAll(".filters button").forEach(button => {
+    button.addEventListener("click", () => {
+        document.querySelectorAll(".filters button").forEach(item => {
+            item.classList.remove("active");
+        });
+
+        button.classList.add("active");
+        currentCategory = button.dataset.category;
+        renderProducts();
+    });
+});
+
+// ==================================
+// 14. SEARCH AND SORT
+// ==================================
+
+document.getElementById("search")
+    .addEventListener("input", renderProducts);
+
+document.getElementById("sort-products")
+    .addEventListener("change", renderProducts);
+
+// ==================================
+// 15. SIZE GUIDE
+// ==================================
+
+document.getElementById("open-size-guide")
+    .addEventListener("click", () => {
+        document.getElementById("size-modal").style.display = "flex";
+    });
+
+document.querySelectorAll("[data-close]").forEach(button => {
+    button.addEventListener("click", () => {
+        document.getElementById(button.dataset.close).style.display = "none";
+    });
+});
+
+document.getElementById("size-modal")
+    .addEventListener("click", event => {
+        if (event.target.id === "size-modal") {
+            event.target.style.display = "none";
+        }
+    });
+
+// ==================================
+// 16. REMOVE ALL
+// ==================================
+
+document.getElementById("remove-all")
+    .addEventListener("click", removeAll);
+
+// ==================================
+// 17. CHECKOUT
+// ==================================
+
+document.getElementById("checkout-btn")
+    .addEventListener("click", () => {
+        if (cart.length === 0) {
+            alert("Your shopping bag is empty.");
+            return;
+        }
+
+        window.location.href = "checkout.html";
+    });
+
+// ==================================
+// 18. BACK TO TOP
+// ==================================
+
+window.addEventListener("scroll", () => {
+    document.getElementById("back-top").style.display =
+        window.scrollY > 350 ? "block" : "none";
+});
+
+document.getElementById("back-top")
+    .addEventListener("click", () => {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    });
+
+// ==================================
+// 19. THREE-MINUTE CART RESET
+// ==================================
+
+function checkAbsence() {
+    const hiddenAt = Number(
+        sessionStorage.getItem("charosHiddenAt") || 0
+    );
+
+    if (hiddenAt && Date.now() - hiddenAt > 180000) {
+        cart = [];
+        saveCart();
+    }
+
+    sessionStorage.removeItem("charosHiddenAt");
+}
+
+document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+        sessionStorage.setItem("charosHiddenAt", Date.now());
+    } else {
+        checkAbsence();
+    }
+});
+
+// ==================================
+// 20. START WEBSITE
+// ==================================
+
+checkAbsence();
+
+renderProducts();
+renderCart();
+renderWishlist();
+renderRecentlyViewed();
+
+</script>
+</body>
+</html>

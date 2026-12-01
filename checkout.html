@@ -1,0 +1,295 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHAROS | Checkout</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="announcement">CHAROS — SECURE ORDER CHECKOUT</div>
+
+<header>
+    <a href="index.html" class="brand">CHAROS.</a>
+    <nav>
+        <a href="index.html">CONTINUE SHOPPING</a>
+    </nav>
+</header>
+
+<main class="checkout-container">
+
+    <h1>COMPLETE YOUR ORDER</h1>
+    <p class="checkout-subtitle">Please provide your details below.</p>
+
+    <section class="checkout-card">
+        <h2>YOUR ORDER</h2>
+        <div id="checkout-items"></div>
+        <div class="checkout-total">
+            TOTAL: <span id="checkout-total">₦0</span>
+        </div>
+    </section>
+
+    <form id="checkout-form" class="checkout-card">
+
+        <h2>CUSTOMER DETAILS</h2>
+
+        <label>Full Name *</label>
+        <input type="text" id="customer-name" required placeholder="Enter your full name">
+
+        <label>Phone Number *</label>
+        <input type="tel" id="customer-phone" required placeholder="Enter your phone number">
+
+        <label>Email Address (Optional)</label>
+        <input type="email" id="customer-email" placeholder="Enter your email">
+
+        <h2>ORDER FULFILMENT</h2>
+
+        <label>Choose your option *</label>
+        <select id="fulfilment" required>
+            <option value="pickup">Pickup</option>
+            <option value="delivery">Delivery</option>
+        </select>
+
+        <p class="delivery-rule">
+            Delivery is available only on purchases above ₦5 million.
+        </p>
+
+        <div id="pickup-fields">
+            <label>Pickup Date *</label>
+            <input type="date" id="pickup-date">
+
+            <label>Pickup Time *</label>
+            <input type="time" id="pickup-time">
+        </div>
+
+        <div id="delivery-fields" hidden>
+            <label>Delivery Address *</label>
+            <textarea id="delivery-address" rows="3"
+            placeholder="Enter your full delivery address"></textarea>
+
+            <label>Delivery Instructions (Optional)</label>
+            <textarea id="delivery-instructions" rows="2"
+            placeholder="Any additional instructions"></textarea>
+        </div>
+
+        <h2>PAYMENT METHOD</h2>
+
+        <label>Choose payment method *</label>
+        <select id="payment-method" required>
+            <option value="">Select payment method</option>
+            <option value="Cash">Cash</option>
+            <option value="Bank Transfer">Bank Transfer</option>
+        </select>
+
+        <p class="payment-note">
+            Selecting a payment method does not confirm payment.
+            Your order will be sent to CHAROS for confirmation.
+        </p>
+
+        <button type="submit" class="checkout-btn">
+            PLACE ORDER ON WHATSAPP
+        </button>
+
+    </form>
+
+</main>
+
+<footer>
+    <h2>CHAROS.</h2>
+    <p>Style. Quality. Confidence.</p>
+    <p>WhatsApp: 08060985533</p>
+</footer>
+
+<script>
+const CART_KEY = "charosCart";
+const HIDDEN_KEY = "charosCartHiddenAt";
+const RESET_TIME = 3 * 60 * 1000;
+
+function getCart() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+        return Array.isArray(saved) ? saved : [];
+    } catch (error) {
+        return [];
+    }
+}
+
+// Check the same three-minute timer used by index.html
+const hiddenAt = Number(localStorage.getItem(HIDDEN_KEY) || 0);
+
+if (hiddenAt && Date.now() - hiddenAt > RESET_TIME) {
+    localStorage.removeItem(CART_KEY);
+}
+
+localStorage.removeItem(HIDDEN_KEY);
+
+// Remove the old, separate timer
+localStorage.removeItem("charosAwaySince");
+
+let cart = getCart();
+
+function formatPrice(price) {
+    return "₦" + Number(price).toLocaleString("en-NG");
+}
+
+// DISPLAY ORDER
+const itemsContainer = document.getElementById("checkout-items");
+const totalDisplay = document.getElementById("checkout-total");
+
+let total = 0;
+
+if (cart.length === 0) {
+    itemsContainer.innerHTML = "<p>Your shopping bag is empty.</p>";
+    document.getElementById("checkout-form").style.display = "none";
+} else {
+    cart.forEach(item => {
+        const subtotal = Number(item.price) * Number(item.quantity);
+        total += subtotal;
+
+        const row = document.createElement("div");
+        row.className = "checkout-item";
+
+        const details = document.createElement("span");
+        details.textContent =
+            item.name + " | Size: " + item.size +
+            " | Colour: " + item.color +
+            " | Qty: " + item.quantity;
+
+        const price = document.createElement("strong");
+        price.textContent = formatPrice(subtotal);
+
+        row.append(details, price);
+        itemsContainer.appendChild(row);
+    });
+}
+
+totalDisplay.textContent = formatPrice(total);
+
+// PICKUP AND DELIVERY
+const fulfilment = document.getElementById("fulfilment");
+const pickupFields = document.getElementById("pickup-fields");
+const deliveryFields = document.getElementById("delivery-fields");
+
+const pickupDate = document.getElementById("pickup-date");
+const pickupTime = document.getElementById("pickup-time");
+const deliveryAddress = document.getElementById("delivery-address");
+
+const today = new Date();
+const localToday = new Date(
+    today.getTime() - today.getTimezoneOffset() * 60000
+).toISOString().split("T")[0];
+
+pickupDate.min = localToday;
+
+function updateFulfilment() {
+    if (fulfilment.value === "delivery" && total <= 5000000) {
+        alert("Delivery is available only on purchases above ₦5 million.");
+        fulfilment.value = "pickup";
+    }
+
+    const isPickup = fulfilment.value === "pickup";
+
+    pickupFields.hidden = !isPickup;
+    deliveryFields.hidden = isPickup;
+
+    pickupDate.required = isPickup;
+    pickupTime.required = isPickup;
+    deliveryAddress.required = !isPickup;
+}
+
+fulfilment.addEventListener("change", updateFulfilment);
+updateFulfilment();
+
+// WHATSAPP ORDER
+document.getElementById("checkout-form").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    cart = getCart();
+
+    if (cart.length === 0) {
+        alert("Your shopping bag is empty. Please shop again.");
+        window.location.href = "index.html";
+        return;
+    }
+
+    // Recalculate total from the saved cart
+    total = cart.reduce((sum, item) =>
+        sum + Number(item.price) * Number(item.quantity), 0
+    );
+
+    const name = document.getElementById("customer-name").value.trim();
+    const phone = document.getElementById("customer-phone").value.trim();
+    const email = document.getElementById("customer-email").value.trim();
+    const payment = document.getElementById("payment-method").value;
+
+    if (!name || !phone || !payment) {
+        alert("Please complete all required customer and payment details.");
+        return;
+    }
+
+    let fulfilmentDetails = "";
+
+    if (fulfilment.value === "pickup") {
+        if (!pickupDate.value || !pickupTime.value) {
+            alert("Please select your pickup date and time.");
+            return;
+        }
+
+        fulfilmentDetails =
+            "Pickup Date: " + pickupDate.value +
+            "\nPickup Time: " + pickupTime.value;
+    } else {
+        if (total <= 5000000) {
+            alert("Your order does not qualify for delivery.");
+            return;
+        }
+
+        if (!deliveryAddress.value.trim()) {
+            alert("Please enter your delivery address.");
+            return;
+        }
+
+        fulfilmentDetails =
+            "Delivery Address: " + deliveryAddress.value.trim() +
+            "\nDelivery Instructions: " +
+            document.getElementById("delivery-instructions").value.trim();
+    }
+
+    let message = "CHAROS NEW ORDER\n\n";
+
+    message += "CUSTOMER DETAILS\n";
+    message += "Name: " + name + "\n";
+    message += "Phone: " + phone + "\n";
+    message += "Email: " + (email || "Not provided") + "\n\n";
+
+    message += "ORDER ITEMS\n";
+
+    cart.forEach(item => {
+        message +=
+            item.name +
+            "\nSize: " + item.size +
+            "\nColour: " + item.color +
+            "\nQuantity: " + item.quantity +
+            "\nUnit Price: " + formatPrice(item.price) +
+            "\nSubtotal: " + formatPrice(item.price * item.quantity) +
+            "\n\n";
+    });
+
+    message += "TOTAL: " + formatPrice(total) + "\n\n";
+    message += "ORDER METHOD: " + fulfilment.value.toUpperCase() + "\n";
+    message += fulfilmentDetails + "\n\n";
+    message += "PAYMENT METHOD: " + payment + "\n";
+    message += "\nPlease confirm my CHAROS order.";
+
+    const whatsappURL =
+        "https://wa.me/2348060985533?text=" +
+        encodeURIComponent(message);
+
+    window.open(whatsappURL, "_blank");
+});
+</script>
+
+</body>
+</html>
